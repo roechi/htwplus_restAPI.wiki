@@ -203,7 +203,7 @@ Response:
     "error": {}
   }
 }
-´´´
+```
     
     
 ### Repräsentationsformat
