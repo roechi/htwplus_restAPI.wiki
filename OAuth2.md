@@ -29,6 +29,7 @@ Der Authorization Request sollte so aussehen: `https://host:port/api/oauth2/auth
 
 Optional können noch die parameter `state` und `scope` gegeben werden.
 
+### Access Grant
 Der Useragent wird dann zunächst zum Login und dann zu einer Consentpage umgeleitet, wo er sein Einverständnis zur Verwaltung seines Profiles durch die Applikation geben darf.
 
 Anschließend wird der Useragent zur gegebenen `redirect_uri` weitergeleitet, an diese wird ein kurzlebiger Autorisierungs-Code im Parameter `code` angehängt.
