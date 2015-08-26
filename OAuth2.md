@@ -36,7 +36,7 @@ Der Authorization Request sollte so aussehen: `https://host:port/api/oauth2/auth
 Optional können noch die Parameter `state` und `scope` gegeben werden.
 
 ### Access Grant Response (B)
-Der Useragent wird dann zunächst zum Login und dann zu einer Consentpage umgeleitet, wo er sein Einverständnis zur Verwaltung seines Profiles durch die Applikation geben darf.
+Der Useragent wird dann zunächst zum Login und dann zu einer Consentpage umgeleitet, wo er sein Einverständnis zur Verwaltung seines Profiles durch die Applikation geben darf. Sollten beim einloggen die falschen Credentials eingegeben werden, wird der Client eine Bad-Request-Response erhalten. Wie damit umzugehen ist, liegt im ermessen des Client-Entwicklers.
 
 Anschließend wird der Useragent zur gegebenen `redirect_uri` weitergeleitet, an diese wird ein kurzlebiger Autorisierungs-Code im Parameter `code` angehängt, diese URI sieht im Falle von Postman2 so aus:
 
