@@ -46,7 +46,7 @@ Anschließend wird der Useragent zur gegebenen `redirect_uri` weitergeleitet, an
 
 Nun formuliert der Client  einen Access-Token-Request:
 
-`https://host:port/api/oauth2/authorize?client_id=fb8ac491-cac9-4cb4-bc4e-bf0445fc4b82&grant_type=authorization_code&code=49e729ca-5e20-47fd-aa42-1f4a7016b353&state=1279179`
+`https://host:port/api/oauth2/token?client_id=fb8ac491-cac9-4cb4-bc4e-bf0445fc4b82&grant_type=authorization_code&code=49e729ca-5e20-47fd-aa42-1f4a7016b353`
 
 Optional kann hier noch der `scope` angegeben werden.
 
