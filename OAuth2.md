@@ -31,7 +31,7 @@ Die Implementierung wurde mit dem "Get access Token"-Feature in Postman 2 getest
 ### Authorization Request (A)
 Voraussetzung für eine Autorisierung durch den Autorisierungsserver ist, dass die Applikation (Client) welche sich autorisieren möchte, als Client registriert wurde. Dazu wird der unter `api/oauth2/clients` hinterlegte View verwendet. Die Applikation benötigt für eine Autorisierung die dort gespeicherte Client-Id, das Client-Secret und die Callback-URI, welche bei der Registrierung festgelegt wurde.
 
-Der Authorization Request sollte so aussehen: `https://host:port/api/oauth2/authorize?client_id=fb8ac491-cac9-4cb4-bc4e-bf0445fc4b82&client_secret=a3eab676-d5f9-4f97-8da4-983282a5ee69&response_type=code&redirect_uri=https://die.hinterlegte/uri`
+Der Authorization Request sollte so aussehen: `https://host:port/api/oauth2/authorize?client_id=fb8ac491-cac9-4cb4-bc4e-bf0445fc4b82&client_secret=a3eab676-d5f9-4f97-8da4-983282a5ee69&response_type=code&redirect_uri=https://die.hinterlegte/uri&state=1279179`
 
 Optional können noch die Parameter `state` und `scope` gegeben werden.
 
