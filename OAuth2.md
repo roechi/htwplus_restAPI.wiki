@@ -46,7 +46,7 @@ Anschließend wird der Useragent zur gegebenen `redirect_uri` weitergeleitet, an
 
 Nun formuliert der Client  einen Access-Token-Request:
 
-`https://host:port/api/oauth2/token?client_id=fb8ac491-cac9-4cb4-bc4e-bf0445fc4b82&grant_type=authorization_code&code=49e729ca-5e20-47fd-aa42-1f4a7016b353`
+`https://host:port/api/oauth2/token?client_id=fb8ac491-cac9-4cb4-bc4e-bf0445fc4b82&client_secret=a3eab676-d5f9-4f97-8da4-983282a5ee69&grant_type=authorization_code&code=49e729ca-5e20-47fd-aa42-1f4a7016b353`
 
 Optional kann hier noch der `scope` angegeben werden.
 
@@ -55,6 +55,8 @@ Optional kann hier noch der `scope` angegeben werden.
 Der Body der darauffolgenden Response ist nach `application/x-www-form-urlencoded; charset=utf-8` kodiert und enthält unter anderem Access Token und Refresh Token.
 
 `access_token=298f7e87-16b5-4790-893b-a3fcc7039796&token_type=bearer&refresh_token=05af4e7a-986a-4df6-b496-c6bacc29b2e8&expires_in=-1`
+
+_Note: In der aktuellen Konfiguration verfallen die Tokens nicht (expires_in=-1`)._
 
 ### API Requests mit Access Token (E)
 
@@ -65,3 +67,14 @@ Der Client kann nun Requests auf geschützte Ressourcen formulieren, dazu wird a
 ### Protected Resource (D)
 
 Als Antwort erhält der Client die geschützte Ressource in Form einer Collection+JSON.
+
+### Token Refreshen
+
+In analoger weise zum __Access Token Request__ (C) kann man den Access Token erneuern. Dazu muss man in diesem Falle `client_id`, `client_secret`, `grant_type=refresh_token` und den `refresh_token` übergeben:
+
+`https://host:port/api/oauth2/token?client_id=fb8ac491-cac9-4cb4-bc4e-bf0445fc4b82&client_secret=a3eab676-d5f9-4f97-8da4-983282a5ee69&grant_type=refresh_token&refresh_token=e57941-dbe124-6fe97a4-ffc16e8-5b5df9`
+
+Die Gültigkeit des Token wird dann verlängert, als Antwort erhält man den Token wie beim Access Token Request als Antwort.
+
+
+
