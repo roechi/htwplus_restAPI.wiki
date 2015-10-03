@@ -31,32 +31,37 @@ Die Implementierung wurde mit dem "Get access Token"-Feature in Postman 2 getest
 ### Authorization Request (A)
 Voraussetzung für eine Autorisierung durch den Autorisierungsserver ist, dass die Applikation (Client) welche sich autorisieren möchte, als Client registriert wurde. Dazu wird der unter `api/oauth2/clients` hinterlegte View verwendet. Die Applikation benötigt für eine Autorisierung die dort gespeicherte Client-Id, das Client-Secret und die Callback-URI, welche bei der Registrierung festgelegt wurde.
 
-Der Authorization Request sollte so aussehen: `https://host:port/api/oauth2/authorize?client_id=fb8ac491-cac9-4cb4-bc4e-bf0445fc4b82&client_secret=a3eab676-d5f9-4f97-8da4-983282a5ee69&response_type=code&redirect_uri=https://die.hinterlegte/uri&state=1279179`
+Der Authorization Request sollte so aussehen: `GET https://host:port/api/oauth2/authorize?client_id=fb8ac491-cac9-4cb4-bc4e-bf0445fc4b82&client_secret=a3eab676-d5f9-4f97-8da4-983282a5ee69&response_type=code&redirect_uri=https://die.hinterlegte/uri&state=1279179`
 
 Optional können noch die Parameter `state` und `scope` gegeben werden.
 
 ### Access Grant Response (B)
 Der Useragent wird dann zunächst zum Login und dann zu einer Consentpage umgeleitet, wo er sein Einverständnis zur Verwaltung seines Profiles durch die Applikation geben darf. Sollten beim einloggen die falschen Credentials eingegeben werden, wird der Client eine Bad-Request-Response erhalten. Wie damit umzugehen ist, liegt im ermessen des Client-Entwicklers.
 
-Anschließend wird der Useragent zur gegebenen `redirect_uri` weitergeleitet, an diese wird ein kurzlebiger Autorisierungs-Code im Parameter `code` angehängt, diese URI sieht im Falle von Postman2 so aus:
+Anschließend wird der Useragent zur gegebenen `redirect_uri` weitergeleitet, an diese wird ein kurzlebiger Autorisierungs-Code im Parameter `code` angehängt, dieser Redirect sieht im Falle von Postman2 so aus:
 
-`https://www.getpostman.com/oauth2/callback?code=49e729ca-5e20-47fd-aa42-1f4a7016b353&state=1279179`
+`GET https://www.getpostman.com/oauth2/callback?code=49e729ca-5e20-47fd-aa42-1f4a7016b353&state=1279179&expires_in=59`
 
 ### Access Token Request (C)
 
 Nun formuliert der Client  einen Access-Token-Request:
 
-`https://host:port/api/oauth2/token?client_id=fb8ac491-cac9-4cb4-bc4e-bf0445fc4b82&client_secret=a3eab676-d5f9-4f97-8da4-983282a5ee69&grant_type=authorization_code&code=49e729ca-5e20-47fd-aa42-1f4a7016b353`
+`POST https://host:port/api/oauth2/token?client_id=fb8ac491-cac9-4cb4-bc4e-bf0445fc4b82&client_secret=a3eab676-d5f9-4f97-8da4-983282a5ee69&grant_type=authorization_code&code=49e729ca-5e20-47fd-aa42-1f4a7016b353`
 
 Optional kann hier noch der `scope` angegeben werden.
 
 ### Access Token und Refresh Token Response (D)
 
-Der Body der darauffolgenden Response ist nach `application/x-www-form-urlencoded; charset=utf-8` kodiert und enthält unter anderem Access Token und Refresh Token.
+Der Body der darauffolgenden Response ist nach `application/json` kodiert und enthält unter anderem Access Token und Refresh Token.
 
-`access_token=298f7e87-16b5-4790-893b-a3fcc7039796&token_type=bearer&refresh_token=05af4e7a-986a-4df6-b496-c6bacc29b2e8&expires_in=-1`
-
-_Note: In der aktuellen Konfiguration verfallen die Tokens nicht (expires_in=-1`)._
+`
+{
+    "access_token": "2a5d3b5b-a6ac-4c63-beee-f2972a491729",
+    "expires_in": 3599,
+    "refresh_token": "21ffd597-2661-40df-8ce1-0768488f606b",
+    "token_type": "bearer"
+}
+`
 
 ### API Requests mit Access Token (E)
 
@@ -70,9 +75,9 @@ Als Antwort erhält der Client die geschützte Ressource in Form einer Collectio
 
 ### Token Refreshen
 
-In analoger weise zum __Access Token Request__ (C) kann man den Access Token erneuern. Dazu muss man in diesem Falle `client_id`, `client_secret`, `grant_type=refresh_token` und den `refresh_token` übergeben:
+In analoger Weise zum __Access Token Request__ (C) kann man den Access Token erneuern. Dazu muss man in diesem Falle `client_id`, `client_secret`, `grant_type=refresh_token` und den `refresh_token` übergeben:
 
-`https://host:port/api/oauth2/token?client_id=fb8ac491-cac9-4cb4-bc4e-bf0445fc4b82&client_secret=a3eab676-d5f9-4f97-8da4-983282a5ee69&grant_type=refresh_token&refresh_token=e57941-dbe124-6fe97a4-ffc16e8-5b5df9`
+`POST https://host:port/api/oauth2/token?client_id=fb8ac491-cac9-4cb4-bc4e-bf0445fc4b82&client_secret=a3eab676-d5f9-4f97-8da4-983282a5ee69&grant_type=refresh_token&refresh_token=e57941-dbe124-6fe97a4-ffc16e8-5b5df9`
 
 Die Gültigkeit des Token wird dann verlängert, als Antwort erhält man den Token wie beim Access Token Request als Antwort.
 
